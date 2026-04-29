@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexifyTech | Premium SAP & Cloud Solutions</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Enterprise CSS -->
+    <style>
+        :root {
+            --brand-navy: #0a192f;
+            --brand-blue: #0066cc;
+            --brand-light-blue: #e6f0ff;
+            --brand-gold: #f5a623;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Typography & Utilities */
+        .text-navy { color: var(--brand-navy); }
+        .text-blue { color: var(--brand-blue); }
+        .text-gold { color: var(--brand-gold); }
+        .bg-navy { background-color: var(--brand-navy); }
+        .bg-light-blue { background-color: var(--brand-light-blue); }
+        .section-padding { padding: 100px 0; }
+        
+        .section-title {
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--brand-blue);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        .section-title.center::after { left: 25%; }
+
+        /* Buttons */
+        .btn-custom-primary {
+            background: var(--brand-blue);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 2px solid var(--brand-blue);
+            transition: all 0.3s;
+        }
+        .btn-custom-primary:hover {
+            background: transparent;
+            color: var(--brand-blue);
+        }
+        .btn-custom-outline {
+            background: transparent;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+        .btn-custom-outline:hover {
+            background: white;
+            color: var(--brand-navy);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; color: var(--brand-navy) !important; }
+        .nav-link { font-weight: 600; color: var(--text-dark) !important; font-size: 0.9rem; margin: 0 5px; }
+        .nav-link:hover { color: var(--brand-blue) !important; }
+
+        /* 1. Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.95)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 80px;
+        }
+        .hero-subtitle { font-size: 1.2rem; font-weight: 300; letter-spacing: 2px; color: var(--brand-gold); text-transform: uppercase; }
+
+        /* Advanced Hover Cards */
+        .feature-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--brand-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        .feature-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .icon-wrapper {
+            width: 60px; height: 60px;
+            background: var(--brand-light-blue);
+            color: var(--brand-blue);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 8px; font-size: 24px; margin-bottom: 20px;
+        }
+
+        /* Nav Tabs Customization for Dense Data */
+        .nav-pills .nav-link {
+            color: var(--text-dark);
+            font-weight: 600;
+            border-radius: 4px;
+            padding: 12px 24px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--brand-blue);
+            color: white;
+        }
+
+        /* Industry Grid */
+        .industry-box {
+            text-align: center;
+            padding: 30px;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+        .industry-box:hover { background: var(--brand-blue); color: white; cursor: pointer; }
+        .industry-box i { font-size: 2.5rem; color: var(--brand-blue); margin-bottom: 15px; transition: 0.3s; }
+        .industry-box:hover i { color: white; }
+
+        /* Stats / Case Studies */
+        .stat-number { font-size: 3rem; font-weight: 800; color: var(--brand-blue); }
+
+        /* Footer */
+        .footer { background: var(--brand-navy); color: #94a3b8; padding: 80px 0 30px; }
+        .footer h5 { color: white; font-weight: 700; margin-bottom: 25px; }
+        .footer ul li { margin-bottom: 12px; }
+        .footer a { color: #94a3b8; text-decoration: none; transition: 0.3s; }
+        .footer a:hover { color: var(--brand-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== HEADER / NAVIGATION ===================== -->
+    <nav class="navbar navbar-expand-xl fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-layer-group text-blue me-2 fs-3"></i>NexifyTech
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sap-services">SAP</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cloud-infra">Cloud Infra</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#managed-support">Support & Security</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#case-studies">Case Studies</a></li>
+                </ul>
+                <div class="d-flex gap-3 mt-3 mt-xl-0">
+                    <a href="tel:+18001234567" class="d-flex align-items-center text-dark text-decoration-none fw-bold me-3">
+                        <i class="fas fa-phone-alt text-blue me-2"></i> Support
+                    </a>
+                    <a href="#contact" class="btn-custom-primary text-decoration-none">Consultation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HOME PAGE (Hero Section) -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9">
+                    <span class="hero-subtitle mb-3 d-block"><i class="fas fa-award me-2"></i> Certified SAP & Cloud Partners</span>
+                    <h1 class="display-3 fw-bolder mb-4 leading-tight">Transforming Enterprises with SAP and Cloud Infrastructure Solutions.</h1>
+                    <div class="d-flex flex-wrap gap-3 mb-5 fw-bold text-light opacity-75">
+                        <span><i class="fas fa-check-circle text-gold me-1"></i> SAP Consulting</span>
+                        <span class="ms-md-3"><i class="fas fa-check-circle text-gold me-1"></i> Cloud Migration</span>
+                        <span class="ms-md-3"><i class="fas fa-check-circle text-gold me-1"></i> Managed Services</span>
+                        <span class="ms-md-3"><i class="fas fa-check-circle text-gold me-1"></i> Infrastructure Support</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#contact" class="btn-custom-primary">Request Consultation</a>
+                        <a href="#contact" class="btn-custom-outline">Talk to an Expert</a>
+                        <a href="#sap-services" class="btn-custom-outline border-0 text-decoration-underline">Get Solution Assessment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT US -->
+    <section id="about" class="section-padding bg-light">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <h6 class="text-blue fw-bold text-uppercase mb-2">Company Overview</h6>
+                    <h2 class="section-title mb-4">Driving Digital Excellence Across the Globe</h2>
+                    <p class="text-muted mb-4">We are a specialized technology consulting firm focusing on solving complex enterprise challenges through SAP implementations, Cloud Architecture, and resilient IT Infrastructure.</p>
+                    
+                    <div class="row g-4 mt-2">
+                        <div class="col-sm-6">
+                            <h5 class="fw-bold"><i class="fas fa-bullseye text-blue me-2"></i> Mission</h5>
+                            <p class="small text-muted">To empower businesses with scalable, secure, and cost-optimized technology foundations.</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <h5 class="fw-bold"><i class="fas fa-eye text-blue me-2"></i> Vision</h5>
+                            <p class="small text-muted">To be the globally preferred partner for SAP and Cloud transformations.</p>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mt-4 mb-3">Global Delivery Model</h5>
+                    <div class="d-flex gap-2 mb-4">
+                        <span class="badge bg-navy px-3 py-2">Onsite</span>
+                        <span class="badge bg-navy px-3 py-2">Offshore</span>
+                        <span class="badge bg-navy px-3 py-2">Hybrid</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-white p-5 rounded shadow-sm border border-light">
+                        <h4 class="fw-bold mb-4">Why Choose Us?</h4>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-3 d-flex"><i class="fas fa-clock text-gold fs-4 me-3 mt-1"></i> <div><strong>24x7 Support:</strong> Round-the-clock global NOC & SOC operations.</div></li>
+                            <li class="mb-3 d-flex"><i class="fas fa-certificate text-gold fs-4 me-3 mt-1"></i> <div><strong>Certified Experts:</strong> Platinum-level SAP & Multi-Cloud architects.</div></li>
+                            <li class="mb-3 d-flex"><i class="fas fa-chart-line text-gold fs-4 me-3 mt-1"></i> <div><strong>Cost Optimization:</strong> FinOps driven approach to reduce IT spend by 30%.</div></li>
+                            <li class="d-flex"><i class="fas fa-shield-alt text-gold fs-4 me-3 mt-1"></i> <div><strong>Security-First:</strong> Built-in zero-trust architectures and compliance.</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES (SAP Main Section) -->
+    <section id="sap-services" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-blue fw-bold text-uppercase">Enterprise Core</h6>
+                <h2 class="section-title center">SAP Services & Solutions</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="icon-wrapper"><i class="fas fa-sync-alt"></i></div>
+                        <h5 class="fw-bold">SAP S/4HANA</h5>
+                        <p class="text-muted small">Greenfield implementation, Brownfield migration, and system conversion to digital core.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="icon-wrapper"><i class="fas fa-cogs"></i></div>
+                        <h5 class="fw-bold">SAP AMS & Basis</h5>
+                        <p class="text-muted small">Comprehensive Application Management Services, Basis Administration, and proactive monitoring.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="icon-wrapper"><i class="fas fa-tachometer-alt"></i></div>
+                        <h5 class="fw-bold">Performance & Upgrades</h5>
+                        <p class="text-muted small">SAP Performance Optimization, Patch Management, EHP upgrades, and landscape sizing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAP Modules Tabbed Data -->
+            <div class="bg-light p-4 rounded mt-5 border">
+                <h5 class="fw-bold mb-4 text-center">Core SAP Modules Expertise</h5>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">FI/CO</span>
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">MM (Materials)</span>
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">SD (Sales)</span>
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">HCM</span>
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">BW/4HANA</span>
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">Fiori UI/UX</span>
+                    <span class="badge bg-white text-dark border px-4 py-2 fs-6 shadow-sm">SAP BTP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CLOUD INFRASTRUCTURE SERVICES -->
+    <section id="cloud-infra" class="section-padding bg-navy text-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-gold fw-bold text-uppercase">Next-Gen IT</h6>
+                <h2 class="section-title center text-white border-gold">Cloud Infrastructure Services</h2>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                        <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#v-pills-consulting">Cloud Consulting</button>
+                        <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#v-pills-migration">Migration Services</button>
+                        <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#v-pills-management">Infra Management</button>
+                        <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#v-pills-devops">DevOps & Automation</button>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="tab-content bg-white text-dark p-5 rounded h-100" id="v-pills-tabContent">
+                        <!-- Consulting -->
+                        <div class="tab-pane fade show active" id="v-pills-consulting">
+                            <h4 class="fw-bold mb-4 text-blue">Cloud Consulting & Strategy</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3"><i class="fas fa-check text-blue me-2"></i> Cloud Readiness Assessment</li>
+                                        <li class="mb-3"><i class="fas fa-check text-blue me-2"></i> Multi-Cloud & Hybrid Strategy</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3"><i class="fas fa-check text-blue me-2"></i> Enterprise Architecture Design</li>
+                                        <li class="mb-3"><i class="fas fa-check text-blue me-2"></i> Secure Landing Zone Setup</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Migration -->
+                        <div class="tab-pane fade" id="v-pills-migration">
+                            <h4 class="fw-bold mb-4 text-blue">Seamless Cloud Migration</h4>
+                            <p class="text-muted">Zero-downtime execution for enterprise workloads.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-arrow-right text-gold me-2"></i> Lift and Shift Migration</li>
+                                <li class="mb-2"><i class="fas fa-arrow-right text-gold me-2"></i> Complex Workload & DB Migration</li>
+                                <li class="mb-2"><i class="fas fa-arrow-right text-gold me-2"></i> Data Center Modernization & Exit</li>
+                            </ul>
+                        </div>
+                        <!-- Management -->
+                        <div class="tab-pane fade" id="v-pills-management">
+                            <h4 class="fw-bold mb-4 text-blue">Infrastructure Management</h4>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-server text-blue me-2"></i> Server Administration (Win/Linux)</li>
+                                        <li class="mb-2"><i class="fas fa-database text-blue me-2"></i> Storage & SAN Management</li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-shield-alt text-blue me-2"></i> Backup Solutions</li>
+                                        <li class="mb-2"><i class="fas fa-route text-blue me-2"></i> Disaster Recovery (DRaaS)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- DevOps -->
+                        <div class="tab-pane fade" id="v-pills-devops">
+                            <h4 class="fw-bold mb-4 text-blue">DevOps & Automation</h4>
+                            <p class="text-muted">Accelerate deployment velocity with modern tooling.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-code-branch text-navy me-2"></i> CI/CD Pipelines (Jenkins, GitLab)</li>
+                                <li class="mb-2"><i class="fas fa-laptop-code text-navy me-2"></i> Infrastructure as Code (Terraform)</li>
+                                <li class="mb-2"><i class="fas fa-robot text-navy me-2"></i> Monitoring & Task Automation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 pt-4 border-top border-secondary">
+                <h6 class="text-uppercase text-muted mb-4">Supported Platforms</h6>
+                <div class="d-flex justify-content-center gap-5 fs-2">
+                    <span title="Amazon Web Services"><i class="fab fa-aws"></i></span>
+                    <span title="Microsoft Azure"><i class="fab fa-microsoft"></i></span>
+                    <span title="Google Cloud Platform"><i class="fab fa-google"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 & 6. SOLUTIONS & INDUSTRIES -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <!-- Solutions -->
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h6 class="text-blue fw-bold text-uppercase">Use Cases</h6>
+                    <h2 class="section-title mb-4">Business Solutions</h2>
+                    <div class="list-group list-group-flush shadow-sm">
+                        <div class="list-group-item p-4 d-flex align-items-center">
+                            <i class="fas fa-cloud text-blue fs-3 me-4"></i>
+                            <div><h6 class="fw-bold mb-1">SAP on Cloud</h6><small class="text-muted">Optimize SAP workloads natively on AWS/Azure.</small></div>
+                        </div>
+                        <div class="list-group-item p-4 d-flex align-items-center">
+                            <i class="fas fa-network-wired text-blue fs-3 me-4"></i>
+                            <div><h6 class="fw-bold mb-1">Hybrid Infrastructure</h6><small class="text-muted">Bridge on-premise assets with public cloud scalability.</small></div>
+                        </div>
+                        <div class="list-group-item p-4 d-flex align-items-center">
+                            <i class="fas fa-heartbeat text-blue fs-3 me-4"></i>
+                            <div><h6 class="fw-bold mb-1">High Availability & DR</h6><small class="text-muted">Business continuity with 99.99% uptime architectures.</small></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Industries -->
+                <div class="col-lg-6">
+                    <h6 class="text-blue fw-bold text-uppercase">Verticals</h6>
+                    <h2 class="section-title mb-4">Industries Served</h2>
+                    <div class="row g-0 bg-white border border-light rounded shadow-sm overflow-hidden">
+                        <div class="col-4 industry-box"><i class="fas fa-industry"></i><h6 class="fw-bold mb-0 small">Manufacturing</h6></div>
+                        <div class="col-4 industry-box"><i class="fas fa-shopping-cart"></i><h6 class="fw-bold mb-0 small">Retail</h6></div>
+                        <div class="col-4 industry-box"><i class="fas fa-truck"></i><h6 class="fw-bold mb-0 small">Logistics</h6></div>
+                        <div class="col-4 industry-box border-bottom-0"><i class="fas fa-hospital"></i><h6 class="fw-bold mb-0 small">Healthcare</h6></div>
+                        <div class="col-4 industry-box border-bottom-0"><i class="fas fa-university"></i><h6 class="fw-bold mb-0 small">Banking</h6></div>
+                        <div class="col-4 industry-box border-bottom-0"><i class="fas fa-satellite-dish"></i><h6 class="fw-bold mb-0 small">Telecom</h6></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7 & 8. MANAGED SUPPORT / NOC & SECURITY -->
+    <section id="managed-support" class="section-padding">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Managed Support / NOC -->
+                <div class="col-lg-6">
+                    <div class="bg-navy text-white p-5 rounded h-100 position-relative overflow-hidden">
+                        <i class="fas fa-headset position-absolute" style="font-size: 15rem; opacity: 0.05; right: -20px; bottom: -20px;"></i>
+                        <h6 class="text-gold fw-bold text-uppercase">NOC / AMS</h6>
+                        <h2 class="mb-4 text-white">Managed Support</h2>
+                        <p class="text-light opacity-75 mb-4">Remote Infrastructure Management and SAP Application Support to keep your business running uninterrupted.</p>
+                        <div class="row g-3">
+                            <div class="col-sm-6"><i class="fas fa-clock text-blue me-2"></i> 24x7 Monitoring</div>
+                            <div class="col-sm-6"><i class="fas fa-exclamation-triangle text-blue me-2"></i> Incident Management</div>
+                            <div class="col-sm-6"><i class="fas fa-users-cog text-blue me-2"></i> L1 / L2 / L3 Support</div>
+                            <div class="col-sm-6"><i class="fas fa-ticket-alt text-blue me-2"></i> Ticketing Operations</div>
+                            <div class="col-sm-6"><i class="fas fa-file-contract text-blue me-2"></i> Strict SLA Management</div>
+                            <div class="col-sm-6"><i class="fas fa-desktop text-blue me-2"></i> Remote Infra Mgmt</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security & Compliance -->
+                <div class="col-lg-6">
+                    <div class="bg-white border p-5 rounded h-100 shadow-sm">
+                        <h6 class="text-blue fw-bold text-uppercase">Enterprise Grade</h6>
+                        <h2 class="section-title mb-4">Security & Compliance</h2>
+                        <p class="text-muted mb-4">We embed security into every layer of your SAP and Cloud infrastructure, ensuring data sovereignty and regulatory adherence.</p>
+                        
+                        <h6 class="fw-bold mt-4 mb-3"><i class="fas fa-lock text-navy me-2"></i> Core Security Services</h6>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge bg-light text-dark border">Identity & Access Mgmt (IAM)</span>
+                            <span class="badge bg-light text-dark border">Network Security & Firewalls</span>
+                            <span class="badge bg-light text-dark border">Vulnerability Management</span>
+                            <span class="badge bg-light text-dark border">Data Encryption</span>
+                        </div>
+
+                        <h6 class="fw-bold mt-4 mb-3"><i class="fas fa-stamp text-navy me-2"></i> Compliance Standards</h6>
+                        <div class="d-flex gap-4">
+                            <div class="text-center"><div class="fs-1 text-gold"><i class="fas fa-certificate"></i></div><small class="fw-bold">ISO 27001</small></div>
+                            <div class="text-center"><div class="fs-1 text-gold"><i class="fas fa-certificate"></i></div><small class="fw-bold">SOC 2 Type II</small></div>
+                            <div class="text-center"><div class="fs-1 text-gold"><i class="fas fa-shield-alt"></i></div><small class="fw-bold">GDPR Ready</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CASE STUDIES -->
+    <section id="case-studies" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-blue fw-bold text-uppercase">Proven Results</h6>
+                <h2 class="section-title center">Success Stories</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="stat-number mb-2">30%</div>
+                            <h5 class="fw-bold mb-3">Infra Cost Reduction</h5>
+                            <p class="text-muted small">Migrated a legacy on-premise SAP landscape to AWS, leveraging FinOps principles to reduce overall infrastructure TCO by 30% annually.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm bg-blue text-white">
+                        <div class="card-body p-4">
+                            <div class="stat-number text-gold mb-2">99.99%</div>
+                            <h5 class="fw-bold mb-3">Disaster Recovery Uptime</h5>
+                            <p class="text-light opacity-75 small">Designed and implemented an active-passive DR solution across multi-region cloud zones for a global bank, ensuring near-zero RTO/RPO.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="stat-number mb-2">3x</div>
+                            <h5 class="fw-bold mb-3">Performance Optimization</h5>
+                            <p class="text-muted small">Optimized SAP S/4HANA database performance and tuned Basis parameters for a retail giant, resulting in 3x faster transaction processing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 & 11. PARTNERS & CERTIFICATIONS -->
+    <section class="py-5 border-top border-bottom">
+        <div class="container">
+            <div class="row align-items-center text-center text-md-start">
+                <div class="col-md-6 mb-4 mb-md-0 border-md-end">
+                    <h6 class="text-muted fw-bold text-uppercase mb-4">Technology Partners</h6>
+                    <div class="d-flex justify-content-center justify-content-md-start flex-wrap gap-4 fs-3 text-navy opacity-50">
+                        <span><i class="fab fa-sap"></i> SAP</span>
+                        <span><i class="fab fa-redhat"></i> Red Hat</span>
+                        <span><i class="fas fa-server"></i> VMware</span>
+                        <span><i class="fas fa-network-wired"></i> Cisco</span>
+                    </div>
+                </div>
+                <div class="col-md-6 ps-md-5">
+                    <h6 class="text-muted fw-bold text-uppercase mb-4">Credibility & Certifications</h6>
+                    <div class="d-flex justify-content-center justify-content-md-start flex-wrap gap-3">
+                        <span class="badge bg-light text-dark border px-3 py-2"><i class="fas fa-award text-gold me-1"></i> SAP Certified Consultants</span>
+                        <span class="badge bg-light text-dark border px-3 py-2"><i class="fas fa-cloud text-blue me-1"></i> AWS/Azure Experts</span>
+                        <span class="badge bg-light text-dark border px-3 py-2">ITIL V4</span>
+                        <span class="badge bg-light text-dark border px-3 py-2">ISO 9001/27001</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 & 13. CAREERS & INSIGHTS (Pre-Footer) -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="bg-white p-5 rounded shadow-sm border h-100">
+                        <h3 class="fw-bold mb-3">Insights & Blog</h3>
+                        <p class="text-muted mb-4">Stay updated with the latest in SAP trends, cloud migration strategies, and infra best practices.</p>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><a href="#" class="text-blue text-decoration-none fw-bold"><i class="fas fa-angle-right me-2"></i> SAP S/4HANA Migration Strategies for 2026</a></li>
+                            <li class="mb-2"><a href="#" class="text-blue text-decoration-none fw-bold"><i class="fas fa-angle-right me-2"></i> Zero-Trust Architecture in Cloud Infra</a></li>
+                        </ul>
+                        <button class="btn btn-sm btn-outline-dark">Read All Articles</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-navy text-white p-5 rounded shadow-sm h-100 text-center d-flex flex-column justify-content-center">
+                        <h3 class="fw-bold mb-3">Join Our Team</h3>
+                        <p class="text-light opacity-75 mb-4">We are always looking for passionate SAP consultants, cloud architects, and tech enthusiasts. Explore open positions and internship programs.</p>
+                        <div>
+                            <button class="btn-custom-primary bg-white text-navy border-white me-2">View Open Positions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- 14. CONTACT PAGE / FOOTER -->
+    <footer id="contact" style="background-color: #0b1120; margin-top: 100px;">
+        
+        <!-- Elevated Contact Card (Overlaps the section above it) -->
+        <div class="container position-relative" style="top: -60px; z-index: 10;">
+            <div class="bg-white rounded-4 shadow-lg overflow-hidden border border-light">
+                <div class="row g-0">
+                    
+                    <!-- Left Side: Contact Information (Brand Gradient) -->
+                    <div class="col-lg-5 p-4 p-md-5 text-white d-flex flex-column justify-content-between" style="background: linear-gradient(135deg, #0052cc 0%, #0a192f 100%);">
+                        <div>
+                            <span class="badge bg-white text-primary mb-3 px-3 py-2 fw-bold">Get In Touch</span>
+                            <h3 class="fw-bold mb-4 text-white">Let's Talk Enterprise Cloud.</h3>
+                            <p class="opacity-75 mb-5">Our SAP and Cloud architects are ready to help you optimize, migrate, and secure your digital infrastructure.</p>
+                            
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-white bg-opacity-10 rounded p-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-map-marker-alt fs-5 text-info"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">Headquarters</h6>
+                                    <p class="small opacity-75 mb-0">Tech Park Blvd, Suite 400<br>Silicon Valley, CA 94043</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-white bg-opacity-10 rounded p-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-envelope-open-text fs-5 text-info"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">Direct Email</h6>
+                                    <p class="small opacity-75 mb-0">consulting@nexifytech.com</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center">
+                                <div class="bg-white bg-opacity-10 rounded p-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-phone-alt fs-5 text-info"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">Global Support</h6>
+                                    <p class="small opacity-75 mb-0">+1 (800) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Contact Form (Light Mode) -->
+                    <div class="col-lg-7 p-4 p-md-5 bg-white">
+                        <h4 class="text-dark fw-bold mb-2">Schedule a Consultation</h4>
+                        <p class="text-muted small mb-4">Fill out the form below. We aim to respond to all technical inquiries within 2 business hours.</p>
+                        
+                        <form>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Full Name</label>
+                                    <input type="text" class="form-control bg-light border-0 py-2" placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Business Email</label>
+                                    <input type="email" class="form-control bg-light border-0 py-2" placeholder="john@company.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-muted">Area of Interest</label>
+                                    <select class="form-select bg-light border-0 py-2 text-dark">
+                                        <option selected disabled>Select a service...</option>
+                                        <option>SAP S/4HANA Implementation</option>
+                                        <option>Cloud Infrastructure Migration</option>
+                                        <option>Disaster Recovery & Security</option>
+                                        <option>SAP Managed Services (AMS)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-muted">Project Details</label>
+                                    <textarea class="form-control bg-light border-0 py-2" rows="4" placeholder="Briefly describe your current IT landscape and goals..."></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary px-5 py-3 fw-bold rounded-3 shadow-sm w-100" style="background-color: #0052cc; border: none;">
+                                        Request Assessment <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer Links Section -->
+        <div class="container pb-5" style="margin-top: -20px;">
+            <div class="row g-5 mb-4">
+                
+                <!-- Brand Column -->
+                <div class="col-lg-4 col-md-6 pe-lg-5">
+                    <a class="navbar-brand text-white fs-3 d-flex align-items-center mb-3 text-decoration-none" href="#">
+                        <i class="fas fa-layer-group text-info me-2"></i><span class="fw-bolder">Nexify</span>Tech
+                    </a>
+                    <p class="text-secondary small mb-4" style="line-height: 1.7;">
+                        Pioneering SAP and next-gen cloud infrastructure for global enterprises. We build secure, scalable, and cost-optimized IT foundations.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-secondary border-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="btn btn-outline-secondary border-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-secondary border-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Services Column -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase mb-4">Core Solutions</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3"><a href="#" class="text-secondary text-decoration-none hover-white transition"><i class="fas fa-angle-right me-2 fs-7"></i> SAP on Cloud</a></li>
+                        <li class="mb-3"><a href="#" class="text-secondary text-decoration-none hover-white transition"><i class="fas fa-angle-right me-2 fs-7"></i> S/4HANA Migration</a></li>
+                        <li class="mb-3"><a href="#" class="text-secondary text-decoration-none hover-white transition"><i class="fas fa-angle-right me-2 fs-7"></i> Hybrid Infrastructure</a></li>
+                        <li class="mb-3"><a href="#" class="text-secondary text-decoration-none hover-white transition"><i class="fas fa-angle-right me-2 fs-7"></i> Disaster Recovery</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none hover-white transition"><i class="fas fa-angle-right me-2 fs-7"></i> SAP Managed Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Column -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase mb-4">Company</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3"><a href="#about" class="text-secondary text-decoration-none hover-white transition">About Us</a></li>
+                        <li class="mb-3"><a href="#case-studies" class="text-secondary text-decoration-none hover-white transition">Case Studies</a></li>
+                        <li class="mb-3"><a href="#" class="text-secondary text-decoration-none hover-white transition">Leadership</a></li>
+                        <li class="mb-3"><a href="#" class="text-secondary text-decoration-none hover-white transition">Careers</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none hover-white transition">Blog & Insights</a></li>
+                    </ul>
+                </div>
+
+                <!-- Certifications Column -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase mb-4">Certifications</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge border border-secondary text-secondary p-2 bg-transparent"><i class="fab fa-sap text-info me-1"></i> SAP Gold Partner</span>
+                        <span class="badge border border-secondary text-secondary p-2 bg-transparent"><i class="fab fa-aws text-info me-1"></i> AWS Advanced</span>
+                        <span class="badge border border-secondary text-secondary p-2 bg-transparent"><i class="fab fa-microsoft text-info me-1"></i> Azure Expert</span>
+                        <span class="badge border border-secondary text-secondary p-2 bg-transparent"><i class="fas fa-shield-alt text-info me-1"></i> ISO 27001</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="border-top border-secondary border-opacity-50">
+            <div class="container py-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        <p class="text-secondary small mb-0">&copy; 2026 NexifyTech Consulting. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <a href="#" class="text-secondary text-decoration-none small me-4">Privacy Policy</a>
+                        <a href="#" class="text-secondary text-decoration-none small me-4">Terms of Service</a>
+                        <a href="#" class="text-secondary text-decoration-none small">Cookie Settings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
